@@ -1,0 +1,34 @@
+{
+  "name": "api-gamificacao-tarefas",
+  "version": "1.0.0",
+  "description": "API RESTful em memória para tarefas com gamificação (Node + Express).",
+  "main": "app.js",
+  "type": "module",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand",
+    "coverage": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --runInBand --coverage"
+  },
+  "keywords": [
+    "express",
+    "node",
+    "rest",
+    "gamificacao",
+    "tarefas",
+    "jwt"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.19.2",
+    "express-validator": "^7.1.0",
+    "jsonwebtoken": "^9.0.2",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^6.3.4",
+    "nodemon": "^3.0.1"
+  }
+}

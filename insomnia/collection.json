@@ -1,0 +1,179 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2025-10-28T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v2025.1",
+  "resources": [
+    {
+      "_id": "wrk_1",
+      "_type": "workspace",
+      "name": "API Gamifica\u00e7\u00e3o de Tarefas",
+      "parentId": null
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "name": "Base Environment",
+      "parentId": "wrk_1",
+      "data": {}
+    },
+    {
+      "_id": "env_local",
+      "_type": "environment",
+      "name": "Local",
+      "parentId": "env_base",
+      "data": {
+        "baseUrl": "http://localhost:3000",
+        "token": ""
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "name": "Auth",
+      "parentId": "wrk_1"
+    },
+    {
+      "_id": "fld_lists",
+      "_type": "request_group",
+      "name": "Lists",
+      "parentId": "wrk_1"
+    },
+    {
+      "_id": "fld_tasks",
+      "_type": "request_group",
+      "name": "Tasks",
+      "parentId": "wrk_1"
+    },
+    {
+      "_id": "req_register",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /auth/register",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/register",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"name\": \"Prof\", \"email\": \"prof@example.com\", \"password\": \"123\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "POST /auth/login",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/auth/login",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"email\": \"prof@example.com\", \"password\": \"123\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ]
+    },
+    {
+      "_id": "req_me",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "GET /users/me",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/users/me",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_create_list",
+      "_type": "request",
+      "parentId": "fld_lists",
+      "name": "POST /lists",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/lists",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"name\": \"Estudos\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_get_lists",
+      "_type": "request",
+      "parentId": "fld_lists",
+      "name": "GET /lists",
+      "method": "GET",
+      "url": "{{ _.baseUrl }}/lists",
+      "headers": [
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_create_task",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "POST /tasks",
+      "method": "POST",
+      "url": "{{ _.baseUrl }}/tasks",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"title\": \"Exerc\\u00edcios\", \"listId\": \"{{ listId }}\", \"points\": 5}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    },
+    {
+      "_id": "req_update_task",
+      "_type": "request",
+      "parentId": "fld_tasks",
+      "name": "PUT /tasks/:id (concluir)",
+      "method": "PUT",
+      "url": "{{ _.baseUrl }}/tasks/{{ taskId }}",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\"status\": \"concluida\"}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        },
+        {
+          "name": "Authorization",
+          "value": "Bearer {{ _.token }}"
+        }
+      ]
+    }
+  ]
+}
